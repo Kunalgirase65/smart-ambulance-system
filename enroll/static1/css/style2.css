@@ -1,0 +1,54 @@
+{% load static %}
+
+body {
+    background: url('/static/images/5.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 10vh auto;
+}
+
+.login-form {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 30px 40px;
+    border-radius: 15px;
+    color: #fff;
+}
+
+.login-form .form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #ccc;
+    color: #fff;
+}
+
+.login-form .form-control:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #28a745;
+    color: #fff;
+}
+
+.login-form label {
+    color: #eee;
+}
+
+.login-icon {
+    font-size: 60px;
+    color: bisque;
+}
+
+.login-form a {
+    text-decoration: none;
+}
+
+.login-form a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 480px) {
+    .login-container {
+        padding: 0 20px;
+    }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Disease Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("{% static 'images/2.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Overlay to darken background */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            margin: auto;
+            top: 60%;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        select {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        button {
+            background-color: #28a745;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 80%;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <h2>Select Animal and Symptoms</h2>
+        <form action="{% url 'predict' %}" method="POST">
+            {% csrf_token %}
+            <label for="AnimalName">Animal:</label>
+            <select name="AnimalName" required>
+                {% for animal in AnimalName %}
+                    <option value="{{ animal }}">{{ animal }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="symptoms1">Symptom 1:</label>
+            <select name="symptoms1" required>
+                {% for symptom in symptoms1 %}
+                    <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="symptoms2">Symptom 2:</label>
+            <select name="symptoms2">
+                {% for symptom in symptoms2 %}
+                    <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="symptoms3">Symptom 3:</label>
+            <select name="symptoms3">
+                {% for symptom in symptoms3 %}
+                    <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="symptoms4">Symptom 4:</label>
+            <select name="symptoms4">
+                {% for symptom in symptoms4 %}
+                    <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="symptoms5">Symptom 5:</label>
+            <select name="symptoms5">
+                {% for symptom in symptoms5 %}
+                    <option value="{{ symptom }}">{{ symptom }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Predict Disease</button>
+        </form>
+    </div>
+</body>
+</html>

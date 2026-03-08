@@ -1,0 +1,93 @@
+    {% load static %}
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+        <title>View Users</title>
+        <style>
+            /* General Page Style */
+            body {
+                background: linear-gradient(to right, #83a4d4, #b6fbff);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                color: #333;
+                padding-top: 30px;
+            }
+            
+            /* Container Styling */
+            .container {
+                background-color: #ffffff;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            }
+            
+            /* Table Styling */
+            .table {
+                border-collapse: collapse;
+            }
+            
+            .table th {
+                background-color: #007bff;
+                color: #ffffff;
+                text-align: center;
+            }
+            
+            .table td {
+                text-align: center;
+                vertical-align: middle;
+            }
+            
+            .table-striped tbody tr:nth-of-type(odd) {
+                background-color: #f2f2f2;
+            }
+            
+            /* Message for No Patients */
+            p {
+                font-size: 1.2rem;
+                text-align: center;
+                color: #444;
+                margin-top: 20px;
+            }
+            
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            {% if patient %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Aadhar no</th>
+                            <th scope="col">Username</th>
+                            <th scope="col">Last Name</th>
+                            <th scope="col">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in patient %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ p.aadhaarno }}</td>
+                                <td>{{ p.fname }}</td>
+                                <td>{{ p.lname }}</td>
+                                <td>{{ p.email }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No patients found.</p>
+            {% endif %}
+        </div>
+
+        <script src="{% static 'js/jquery.js' %}"></script>
+        <script src="{% static 'js/popper.js' %}"></script>
+        <script src="{% static 'js/bootstrap.js' %}"></script>
+    </body>
+    </html>

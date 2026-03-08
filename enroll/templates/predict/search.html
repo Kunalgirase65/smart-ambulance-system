@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container"></div>
+      {% if  forms %}
+    
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            {% comment %} <th scope="col">Aadhar  no</th> {% endcomment %}
+            <th scope="col"> name</th>
+            {% comment %} <th scope="col">Last name</th> {% endcomment %}
+         
+            <th scope="col">symptoms1</th>
+            {% comment %} <th scope="col">Driver mobil</th> {% endcomment %}
+            <th scope="col">symptoms2</th>
+            <th scope="col">symptoms3</th>
+            <th scope="col">symptoms4</th>
+            <th scope="col">Disease</th>
+            {% comment %} <th scope="col">Medicine</th> {% endcomment %}
+            <th scope="col">Consultdoctor            </th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for fm in forms  %}
+          <tr>
+            <th scope="row">{{forloop.counter}}</th>
+            {% comment %} <td colspan="">{{fm.aadhaarno}}</td> {% endcomment %}
+            <td colspan="">{{fm.name}}</td>
+            {% comment %} <td colspan="">{{fm.lname}}</td> {% endcomment %}
+            <td colspan="">{{fm.symptom1}}</td>
+            <td colspan="">{{fm.symptom2}}</td>
+            <td colspan="">{{fm.symptom3}}</td>
+            <td colspan="">{{fm.symptom4}}</td>
+            <td colspan="">{{fm.predicted_disease}}</td>
+            <td colspan="">{{fm.consultdoctor}}</td>
+            {% comment %} <td colspan="">{{fm.date}}</td>
+            <td colspan="">{{fm.hphone}}</td> {% endcomment %}
+            <td colspan=""><p><a class="btn btn-primary" href="{{ fm.file.url }}">OPen Files</a></p></td>
+
+         
+             
+          </tr>
+          {% endfor %}</tbody></table>{% endif %}
+    
+    <script src="{% static 'js/jquery.js' %}"></script>
+  <script src="{% static 'js/popper.js' %}"></script>
+  <script src="{% static 'js/bootstrap.js' %}"></script>
+</body>
+</html>
